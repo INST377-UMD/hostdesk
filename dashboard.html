@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>Dashboard | HostDesk</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" defer></script>
+    <script src="/js/common.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">HostDesk</a>
+        <nav><a href="/">Home</a> <a href="/dashboard" aria-current="page">Dashboard</a> <a href="/reservations">Reservations</a> <a href="/about">About</a> <a href="/help">Help</a></nav>
+        <span class="shift" id="shift"></span> 
+    </header>
+    <main>
+        <div class="dashboard">
+            <div class="column"></div>
+                <section class="card">
+                    <h2>Waiting list <small id="queue-summary"></small></h2>
+                    <ol id="queue" class="list"></ol>
+                </section>
+                <section class="card">
+                    <h2>Server load <small>guests at open tables</small></h2>
+                    <div class="chart"><canvas id="load-chart" aria-label="Guests per server"></canvas></div>
+                    <ul id="tables" class="list"></ul>
+                </section>
+                <section class="card">
+                    <h2>Arrivals today <small id="stats-summary"></small></h2>
+                    <div class="chart"><canvas id="arrivals-chart" aria-label="Parties arriving per hour"></canvas></div>
+                </section>
+            </div>
+            <div class="column">
+                <section class="card">
+                    <h2>Add party</h2>
+                    <form id="party-form">
+                        <label>Name <input name="name" required maxlength "100" autocomplete="off"></label>
+                        <label>Party size <input name="party_size" type="number" min="1" max="50" required></label>
+                        <label>Phone <input name="phone" type="tel" maxlength="25" autocomplete="off"></label>
+                        <p class="hint" data-phone-status aria-live="polite"></p>
+                        <label>Notes (optional) <input name="notes" maxlength="200"></label>
+                        <button class="button">Add to list</button>
+                    </form>
+                </section>
+                <section class="card">
+                    <h2>Seat party</h2>
+                    <form id="seat-form">
+                        <label>Party <select name="party_id" required></select></label>
+                        <label>Server <select name="server_id" required></select></label>
+                        <button class="button">Confirm seating</button>
+                    </form>
+                </section>
+                <section class="card">
+                    <h2>Recent calls</h2>
+                    <ul id="calls" class="list"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

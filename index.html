@@ -1,0 +1,29 @@
+<html>
+
+<head>
+    <title>Home | HostDesk</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/common.js" defer></script>
+    <script src="/js/home.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">HostDesk</a>
+        <nav><a href="/" aria-current="page">Home</a> <a href="/dashboard">Dashboard</a> <a href="/reservations">Reservations</a> <a href="/about">About</a> <a href="/help">Help</a></nav>
+        <span class="shift" id="shift"></span>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Run the host stand a more efficient way.</h1>
+            <p>Track who is waiting, book reservations and keep server sections balanced.</p>
+            <a class="button" href="/dashboard">Open the dashboard</a>
+        </section>
+        <section class="cards">
+            <div class="card stat"><span id="stat-waiting">-</span>parties waiting</div>
+            <div class="card stat"><span id="stat-wait">-</span>average wait today (min)</div>
+            <div class="card stat"><span id="stat-seated">-</span>guests seated today</div>
+            <div class="card stat"><span id="stat-reservations">-</span>upcoming reservations</div>
+        </section>
+    </main>
+</body>
+</html>
